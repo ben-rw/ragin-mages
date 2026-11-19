@@ -11,7 +11,7 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 - Game client: Each scene handles its own updating and drawing. The client and server load the same tilemap, so server-side enemy collisions use the same geometry players see. A fixed internal resolution keeps the pixel art sharp.
 - Performance: Garbage collection pauses were causing audio stuttering. Pre-rendering static map layers and caching text and graphics reduced per-frame draw calls and allocations.
 - Benchmarking & profiling: `go test -bench` and `pprof` are used to analyze client CPU usage and allocations natively, while browser profiling is used to examine garbage collection in the WebAssembly build.
-- Deployment: A single Go binary embeds the compiled client, templates, and assets. It's containerized with Docker and deployed using Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
+- Deployment: The server binary embeds the compiled client and assets. It's containerized with Docker and deployed using Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
 
 ## How to Play
 
