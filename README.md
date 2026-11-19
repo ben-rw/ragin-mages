@@ -81,12 +81,6 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 - Go performance tips(most of which have not yet been applied!) - [goperf.dev](goperf.dev)
 - Programming knowledge and experience - [boot.dev](boot.dev)
 
-## Motivation
-
-## Quick Start
-
-## Usage
-
 ## Contributing
 
 Contributions are welcome! If you'd like to contribute:
