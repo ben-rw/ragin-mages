@@ -44,7 +44,7 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 ## Dependencies
 
 - [Go](https://go.dev/dl/) 1.25.1 or newer
-- [Ebitengine](https://github.com/hajimehoshi/ebiten/v2) for the game client
+- [Ebitengine](https://github.com/hajimehoshi/ebiten/) for the game client
 - [coder/websocket](https://github.com/coder/websocket) for multiplayer networking
 - [google/uuid](https://github.com/google/uuid) for generating unique IDs
 - [godotenv](https://github.com/joho/godotenv) for loading `.env`
