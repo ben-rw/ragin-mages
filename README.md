@@ -9,9 +9,9 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 - Server: Each active game runs an independent 60 Hz tick loop in a goroutine on the server, managing enemy AI, collisions, round progression, and state broadcasts. Mutexes protect shared data across concurrent operations.
 - Game state: The server manages rooms, rounds, scores, and enemies, while clients simulate their own movement and projectile hits for responsive controls. Server-authoritative simulation with client-side prediction and interpolation is planned.
 - Game client: Each scene handles its own updating and drawing. The client and server load the same tilemap, so server-side enemy collisions use the same geometry players see. A fixed internal resolution keeps the pixel art sharp.
-- Performance: Garbage collection pauses were causing audio stuttering. Pre-rendering static map layers and caching text and graphics reduced per-frame draw calls and allocations.
+- Performance: Garbage collection pauses were causing audio stuttering. Pre-caching static map layers, text, and animation frames reduced per-frame draw calls and allocations, resulting in a 63x speedup in client benchmarks (44s to 0.7s).
 - Benchmarking & profiling: `go test -bench` and `pprof` are used to analyze client CPU usage and allocations natively, while browser profiling is used to examine garbage collection in the WebAssembly build.
-- Deployment: The server binary embeds the compiled client and assets. It's containerized with Docker and deployed with [render](https://www.render.com) and monitored with [uptimerobot](https://www.uptimerobot.com). It was previously self-hosted and deployed with Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
+- Deployment: The server binary embeds the compiled client and assets. It's containerized with Docker, deployed with [render](https://www.render.com), and monitored with [uptimerobot](https://www.uptimerobot.com). It was previously self-hosted and deployed with Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
 
 ## How to Play
 
@@ -53,7 +53,7 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 
 - add more robust disconnection logic
 - move movement and projectile logic to server, which will necessitate client-side prediction and interpolation
-- more games! The original idea was to have many mini/micro games à la Mario Party or WarioWare
+- add sound effects
 - optional bot players
 - WizArena:
   - investigate potential performance improvements
@@ -63,6 +63,7 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
   - give players a visual indication of their stats increasing
   - add walls to the map
   - add new mechanics i.e. invisibility, bouncing projectiles, spell ammo
+- more games! The original idea was to have many mini/micro games à la Mario Party or WarioWare
 
 ## Attributions
 
