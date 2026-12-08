@@ -1,5 +1,7 @@
 # Ragin' Mages
 
+![Ragin' Mages Gameplay](https://raw.githubusercontent.com/ben-rw/ragin-mages-assets/main/demos/gameplay.gif)
+
 Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2000s. Up to 8 players can play together in one room. Ragin' Mages is much more fun with friends, but you can play solo too!
 
 ## How It Works
@@ -9,7 +11,7 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 - Server: Each active game runs an independent 60 Hz tick loop in a goroutine on the server, managing enemy AI, collisions, round progression, and state broadcasts. Mutexes protect shared data across concurrent operations.
 - Game state: The server manages rooms, rounds, scores, and enemies, while clients simulate their own movement and projectile hits for responsive controls. Server-authoritative simulation with client-side prediction and interpolation is planned.
 - Game client: The client is built using Ebitengine and compiled to WebAssembly. Each scene handles its own updating and drawing. The client and server load the same tilemap, so server-side enemy collisions use the same geometry players see.
-- Performance: Garbage collection pauses were causing audio stuttering. Pre-caching static map layers, text, and animation frames reduced per-frame draw calls and allocations, resulting in a 63x speedup in client benchmarks (44s to 0.7s).
+- Performance: Garbage collection pauses were causing audio stuttering. Pre-rendering static map layers, text, and animation frames reduced per-frame draw calls and allocations, resulting in a 63x speedup in client benchmarks (44s to 0.7s).
 - Benchmarking & profiling: `go test -bench` and `pprof` are used to analyze client CPU usage and allocations natively, while browser profiling is used to examine garbage collection in the WebAssembly build.
 - Deployment: The server binary embeds the compiled client and assets. It's containerized with Docker, deployed with [Render](https://www.render.com), and monitored with [UptimeRobot](https://www.uptimerobot.com). It was previously self-hosted and deployed with Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
 
