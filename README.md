@@ -4,14 +4,14 @@ Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2
 
 ## How It Works
 
-- Language: Written in Go end-to-end. The server and browser client share protocol definitions, with the client built using Ebitengine and compiled to WebAssembly.
+- Language: Written in Go end-to-end. Using Go's provided `wasm_exec.js` file and the `syscall/js` package meant almost no custom JavaScript was needed.
 - Networking: Up to 8 players per room communicate over WebSockets using typed JSON messages. Player ID cookies allow reconnection and score preservation.
 - Server: Each active game runs an independent 60 Hz tick loop in a goroutine on the server, managing enemy AI, collisions, round progression, and state broadcasts. Mutexes protect shared data across concurrent operations.
 - Game state: The server manages rooms, rounds, scores, and enemies, while clients simulate their own movement and projectile hits for responsive controls. Server-authoritative simulation with client-side prediction and interpolation is planned.
-- Game client: Each scene handles its own updating and drawing. The client and server load the same tilemap, so server-side enemy collisions use the same geometry players see. A fixed internal resolution keeps the pixel art sharp.
+- Game client: The client is built using Ebitengine and compiled to WebAssembly. Each scene handles its own updating and drawing. The client and server load the same tilemap, so server-side enemy collisions use the same geometry players see.
 - Performance: Garbage collection pauses were causing audio stuttering. Pre-caching static map layers, text, and animation frames reduced per-frame draw calls and allocations, resulting in a 63x speedup in client benchmarks (44s to 0.7s).
 - Benchmarking & profiling: `go test -bench` and `pprof` are used to analyze client CPU usage and allocations natively, while browser profiling is used to examine garbage collection in the WebAssembly build.
-- Deployment: The server binary embeds the compiled client and assets. It's containerized with Docker, deployed with [render](https://www.render.com), and monitored with [uptimerobot](https://www.uptimerobot.com). It was previously self-hosted and deployed with Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
+- Deployment: The server binary embeds the compiled client and assets. It's containerized with Docker, deployed with [Render](https://www.render.com), and monitored with [UptimeRobot](https://www.uptimerobot.com). It was previously self-hosted and deployed with Docker Compose, with Caddy handling automatic HTTPS and reverse proxying.
 
 ## How to Play
 
