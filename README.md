@@ -1,6 +1,6 @@
 # Ragin' Mages
 
-![Ragin' Mages Gameplay](https://raw.githubusercontent.com/ben-rw/ragin-mages-assets/main/demos/gameplay.gif)
+<img src="https://raw.githubusercontent.com/ben-rw/ragin-mages-assets/main/demos/gameplay.gif" width="960" alt="Ragin' Mages gameplay">
 
 Ragin' Mages is a multiplayer webgame inspired by the flash games of the early 2000s. Up to 8 players can play together in one room. Ragin' Mages is much more fun with friends, but you can play solo too!
 
