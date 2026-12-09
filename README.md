@@ -107,9 +107,9 @@ To compile both binaries and start the server:
 GOOS=js GOARCH=wasm go build -o frontend/static/ragin-mages.wasm ./cmd/game && go build -o ragin-mages-server ./cmd/server/ && ./ragin-mages-server
 ```
 
-Alternatively, you can use the `watch` command found in `.watchexec` to have the binaries recompiled every time you save a go, html, css, or javascript file. Requires [watchexec](https://github.com/watchexec/watchexec).
+Alternatively, you can use the `hot-recompile` function found in `tasks.sh` to have the binaries recompiled every time you save a go, html, css, or javascript file. Requires [watchexec](https://github.com/watchexec/watchexec).
 
 ```bash
-source .watchexec
-$watch
+source tasks.sh
+hot-recompile
 ```
